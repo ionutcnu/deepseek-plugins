@@ -1,0 +1,79 @@
+{
+  "name": "dsh-chat-delete",
+  "version": "0.1.0",
+  "description": "Delete DeepSeek Harness chat sessions from the sidebar: confirm, stop running work, remove the log, projection cache and workspace accounting, and cascade through subagent sessions. A community fork of @hualiong/dsh-session-delete (MIT).",
+  "type": "module",
+  "license": "MIT",
+  "author": "ionutcnu",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "session-delete",
+    "delete-session",
+    "chat-delete",
+    "session-management"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ionutcnu/deepseek-plugins.git",
+    "directory": "plugins/dsh-chat-delete"
+  },
+  "homepage": "https://github.com/ionutcnu/deepseek-plugins/tree/main/plugins/dsh-chat-delete#readme",
+  "bugs": {
+    "url": "https://github.com/ionutcnu/deepseek-plugins/issues"
+  },
+  "files": [
+    "src/",
+    "test/",
+    "cordis.patch.yml",
+    "locale",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.1"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node test/session-delete.test.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./src/client.js",
+    "./package.json": "./package.json",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json",
+    "./icon": "./icon.svg"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-home-paths": "0.3.0-rc.4"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "^3.18.4"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "^3.18.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  }
+}

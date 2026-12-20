@@ -1,0 +1,80 @@
+name: Bug report
+description: Something is not working as documented.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please remove tokens, private conversation content, recordings and personal data from anything you paste.
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - dsh-inline-dictation
+        - dsh-completion-alerts
+        - dsh-chat-delete
+        - Other / unsure
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DeepSeek Harness version
+      placeholder: "0.3.0-rc.4"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and app
+      placeholder: "Windows 11, Desktop app (or Chrome, Web profile)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open...\n2. Click...\n3. ..."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots (optional)
+      description: Remove tokens, private conversation content and personal data first.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed secrets and private data from the text above.
+          required: true

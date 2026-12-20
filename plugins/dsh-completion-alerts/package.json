@@ -1,0 +1,64 @@
+{
+  "name": "dsh-completion-alerts",
+  "version": "0.1.0",
+  "description": "Chime, in-app banner, and Windows notification when a DeepSeek Harness agent finishes running.",
+  "type": "module",
+  "license": "MIT",
+  "author": "ionutcnu",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "notifications",
+    "completion",
+    "chime",
+    "alert"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ionutcnu/deepseek-plugins.git",
+    "directory": "plugins/dsh-completion-alerts"
+  },
+  "homepage": "https://github.com/ionutcnu/deepseek-plugins/tree/main/plugins/dsh-completion-alerts#readme",
+  "bugs": {
+    "url": "https://github.com/ionutcnu/deepseek-plugins/issues"
+  },
+  "scripts": {
+    "test": "node test/smoke.test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-session-status",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

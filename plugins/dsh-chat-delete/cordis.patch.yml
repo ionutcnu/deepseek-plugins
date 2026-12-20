@@ -1,0 +1,4 @@
+# dsh-chat-delete bundle layer: inserts the session-delete plugin row.
+- insert:
+    - id: session-delete
+      name: dsh-chat-delete

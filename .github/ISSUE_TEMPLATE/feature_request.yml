@@ -1,0 +1,61 @@
+name: Feature request
+description: Propose an improvement or a new capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Before opening a feature request for a new plugin, please search npm for `dsh <keyword>`, GitHub for `topic:dsh-plugin`, and the community plugin indexes — maybe an existing plugin already covers it.
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options:
+        - dsh-inline-dictation
+        - dsh-completion-alerts
+        - dsh-chat-delete
+        - New plugin idea
+        - Other / unsure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what gets in the way today?
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing plugins, workarounds, or other approaches.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: prior-art
+    attributes:
+      label: Existing plugins or issues checked
+      description: Links to similar plugins or issues, and what they do not cover.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and plugins for this idea.
+          required: true
+        - label: I am willing to help test or implement this.
+          required: false

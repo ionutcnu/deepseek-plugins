@@ -1,0 +1,23 @@
+{
+  "name": "deepseek-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Community plugins for DeepSeek Harness: inline dictation, completion alerts and chat delete.",
+  "license": "MIT",
+  "author": "ionutcnu",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ionutcnu/deepseek-plugins.git"
+  },
+  "homepage": "https://github.com/ionutcnu/deepseek-plugins#readme",
+  "bugs": {
+    "url": "https://github.com/ionutcnu/deepseek-plugins/issues"
+  },
+  "scripts": {
+    "test": "node scripts/test-all.mjs"
+  }
+}

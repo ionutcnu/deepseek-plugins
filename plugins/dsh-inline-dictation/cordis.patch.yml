@@ -1,0 +1,7 @@
+# Inline dictation bundle: inserts the client plugin row.
+#
+# No Voice input configuration is overridden here. Model choice, threads and
+# data root stay whatever the user configured for the Voice input bundle.
+- insert:
+    - id: inline-dictation
+      name: dsh-inline-dictation

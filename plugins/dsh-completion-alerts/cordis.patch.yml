@@ -1,0 +1,4 @@
+# Completion alerts bundle: inserts the client plugin row.
+- insert:
+    - id: completion-alerts
+      name: dsh-completion-alerts

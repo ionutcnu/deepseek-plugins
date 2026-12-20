@@ -1,0 +1,7 @@
+node_modules/
+.npm-cache/
+*.tgz
+*.log
+.DS_Store
+coverage/
+.test-dist/

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Inline dictation",
+    "description": "Click-to-start live dictation in the composer, using the local Voice input model. Replaces the built-in microphone and commits text at each pause while you keep speaking.",
+    "detail": "docs/DETAIL.md"
+  }
+}

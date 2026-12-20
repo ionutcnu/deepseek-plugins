@@ -1,0 +1,60 @@
+{
+  "name": "dsh-inline-dictation",
+  "version": "0.1.0",
+  "description": "Click-to-start live dictation in the composer, powered by the local Voice input model that DeepSeek Harness already has.",
+  "type": "module",
+  "license": "MIT",
+  "author": "ionutcnu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ionutcnu/deepseek-plugins.git",
+    "directory": "plugins/dsh-inline-dictation"
+  },
+  "homepage": "https://github.com/ionutcnu/deepseek-plugins/tree/main/plugins/dsh-inline-dictation#readme",
+  "bugs": {
+    "url": "https://github.com/ionutcnu/deepseek-plugins/issues"
+  },
+  "scripts": {
+    "test": "node test/smoke.test.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dictation",
+    "voice-input",
+    "speech-to-text",
+    "local",
+    "sensevoice"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
