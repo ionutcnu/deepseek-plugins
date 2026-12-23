@@ -22,7 +22,7 @@ Click **Live** in the composer microphone seat, speak, and watch text appear in 
 
 ### `plugins/dsh-completion-alerts` — package `dsh-completion-alerts`
 
-When an agent in a **main** conversation finishes running, this plugin can play a short chime, show a clickable in-app banner, and/or send a desktop notification with the conversation title. Each channel is toggled in **Settings → General → Notifications**, which also has **Test alert**. Subagent sessions stay quiet; old idle history does not trigger alerts. Preferences live in `localStorage`. Client-only; no Host work. No network requests.
+When an agent in a **main** conversation finishes running, this plugin can play a short chime, show a clickable in-app banner, and/or send a desktop notification with the conversation title. Each channel is toggled in **Settings → General → Notifications**, which also has **Test alert**. Subagent sessions stay quiet; old idle history does not trigger alerts. In the Windows Desktop app, the Host half uses DSH’s Koffi runtime to flash the taskbar button while any conversation waits for approval and the window is unfocused or minimized. Preferences live in `localStorage`; the approval signal goes only to the plugin’s local Host route.
 
 ### `plugins/dsh-chat-delete` — package `dsh-chat-delete`
 
@@ -41,7 +41,7 @@ cd plugins/<name> && npm test                  # a single suite
 ```
 
 - Plain ESM JavaScript, **no build step**. Node.js 22+; CI uses Node 24.
-- `npm test` runs [scripts/test-all.mjs](scripts/test-all.mjs). The three suites currently have 17 tests.
+- `npm test` runs [scripts/test-all.mjs](scripts/test-all.mjs). The three suites currently have 25 tests.
 - There is no lockfile for the two client-only plugins. `plugins/dsh-chat-delete` has its own `package-lock.json`.
 - A DSH plugin is a bundle: `package.json` has `dsh.bundle.patch` → `cordis.patch.yml`; client plugins also declare `dsh.client` and export `./client`. The client module uses `window.__ModuleLoader__.load({ id: <package name>, … })`.
 - Keep the client module id, package name and `cordis.patch.yml` row name in sync when renaming a plugin (see the existing three for examples).
@@ -53,5 +53,5 @@ cd plugins/<name> && npm test                  # a single suite
 - Do not commit credentials, tokens, personal conversation content, recordings, caches or `node_modules`.
 - Do not bump versions, tag releases or publish to npm unless the user/maintainer asks.
 - Before adding a new plugin or feature, search npm, GitHub (`topic:dsh-plugin`) and the community indexes for existing work; prefer contributing upstream over duplicating.
-- Only claim DSH compatibility you actually tested. Current baseline: DSH 0.3.0-rc.4.
+- Only claim DSH compatibility you actually tested. Current baselines: DSH 0.3.0-rc.4 for inline dictation and chat delete; DSH 0.4.0-alpha.1 for completion alerts.
 - If you change a plugin installed in a DSH profile, reload it (disable + re-enable on Plugins, or reload the window). Do not install competing copies of the same feature; old local names are listed in the README.

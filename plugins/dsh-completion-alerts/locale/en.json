@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Completion alerts",
-    "description": "Plays a short chime, shows a clickable in-app banner, and sends a Windows notification whenever an agent finishes running. Choose which channels to use, preview an alert, or turn them off in Settings → General → Notifications."
+    "description": "Plays a short chime, shows a clickable in-app banner, and sends a Windows notification whenever an agent finishes running. In the Windows Desktop app, its taskbar button also flashes when any conversation waits for your approval and the app is unfocused. Choose which completion channels to use, preview an alert, or turn them off in Settings → General → Notifications."
   }
 }

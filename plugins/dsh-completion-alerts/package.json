@@ -1,7 +1,7 @@
 {
   "name": "dsh-completion-alerts",
-  "version": "0.1.0",
-  "description": "Chime, in-app banner, and Windows notification when a DeepSeek Harness agent finishes running.",
+  "version": "0.2.0",
+  "description": "Chime, in-app banner, Windows notification, and approval taskbar attention for DeepSeek Harness.",
   "type": "module",
   "license": "MIT",
   "author": "ionutcnu",
@@ -10,11 +10,14 @@
     "dsh-plugin",
     "notifications",
     "completion",
+    "approval",
+    "taskbar",
+    "windows",
     "chime",
     "alert"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.4.0-alpha.1"
   },
   "repository": {
     "type": "git",
@@ -26,7 +29,7 @@
     "url": "https://github.com/ionutcnu/deepseek-plugins/issues"
   },
   "scripts": {
-    "test": "node test/smoke.test.mjs"
+    "test": "node --test --test-isolation=none test/smoke.test.mjs test/attention.test.mjs test/client.test.mjs"
   },
   "exports": {
     ".": "./index.js",
@@ -37,6 +40,7 @@
   "files": [
     "index.js",
     "client.js",
+    "attention.js",
     "cordis.patch.yml",
     "locale/*.json",
     "README.md",

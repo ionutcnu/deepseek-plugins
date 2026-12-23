@@ -337,6 +337,13 @@ window.__ModuleLoader__.load({
       return row !== undefined && row !== null && row.origin !== 'subagent'
     }
 
+    function hasPendingApproval(statuses) {
+      for (const status of statuses.values()) {
+        if (status && status.pendingInteraction && status.pendingInteraction.kind === 'approval') return true
+      }
+      return false
+    }
+
     /**
      * Announce each running → idle edge on a non-subagent Session. The edge is
      * independent of the reading record: that record is updated on another
@@ -883,6 +890,46 @@ window.__ModuleLoader__.load({
           void permission.request()
         }
 
+        if (desktopShell) {
+          ctx.effect(() => {
+            let desired
+            let tail = Promise.resolve()
+            const publish = (active) => {
+              if (active === desired) return
+              desired = active
+              tail = tail.then(async () => {
+                const response = await fetch('/__completion-alerts/attention', {
+                  method: 'POST',
+                  headers: { 'content-type': 'application/json' },
+                  body: JSON.stringify({ active }),
+                  keepalive: true,
+                })
+                if (!response.ok) throw new Error('HTTP ' + response.status)
+              }).catch((error) => {
+                desired = undefined
+                console.warn('[completion-alerts] Could not update taskbar attention:', error)
+              })
+            }
+            const sync = () => {
+              const pending = hasPendingApproval(ctx.uiSession.sessionStatus.getSnapshot())
+              const focused = document.hasFocus() && document.visibilityState === 'visible'
+              publish(pending && !focused)
+            }
+            const stopStatus = ctx.uiSession.sessionStatus.subscribe(sync)
+            window.addEventListener('focus', sync)
+            window.addEventListener('blur', sync)
+            document.addEventListener('visibilitychange', sync)
+            sync()
+            return () => {
+              stopStatus()
+              window.removeEventListener('focus', sync)
+              window.removeEventListener('blur', sync)
+              document.removeEventListener('visibilitychange', sync)
+              publish(false)
+            }
+          }, 'completion-alerts: approval taskbar attention')
+        }
+
         ctx.slots.inject('settings.general.group.notifications.item', () => ctx.slots.register({
           name: 'settings.general.group.notifications.item',
           id: 'completion-alerts',
@@ -920,6 +967,7 @@ window.__ModuleLoader__.load({
         createNoticeStore,
         createPermissionStore,
         createPreferencesStore,
+        hasPendingApproval,
         isMainSession,
         parsePreferences,
         readPermission,

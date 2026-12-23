@@ -7,7 +7,7 @@ Three small, independent plugins. Each is a standalone DSH bundle you can instal
 | Plugin | npm package | What it does |
 |---|---|---|
 | [Inline dictation](plugins/dsh-inline-dictation/README.md) | `dsh-inline-dictation` | Click **Live** in the composer and speak: text appears in the draft while you talk, commits at pauses, and reuses the local Voice input model. |
-| [Completion alerts](plugins/dsh-completion-alerts/README.md) | `dsh-completion-alerts` | Chime, in-app banner and desktop notification when an agent finishes running. Three channels, test alert, settings in General → Notifications. |
+| [Completion alerts](plugins/dsh-completion-alerts/README.md) | `dsh-completion-alerts` | Chime, in-app banner and desktop notification when an agent finishes, plus taskbar flashing for pending approvals in Windows Desktop. Settings in General → Notifications. |
 | [Chat delete](plugins/dsh-chat-delete/README.md) | `dsh-chat-delete` | Permanently delete a chat session from its sidebar menu — with confirmation, work-stop, cleanup and subagent cascade. |
 
 Unofficial community plugins. Not affiliated with or endorsed by DeepSeek. **Deletion is permanent** — read the dialog before pressing Delete.
@@ -22,7 +22,7 @@ Click **Live** in the composer’s microphone seat and speak. The partial transc
 
 ### Completion alerts — `dsh-completion-alerts`
 
-When an agent in a main conversation stops running, get a short chime, a clickable in-app corner banner, and/or a desktop notification with the conversation title. Each channel can be switched on or off in **Settings → General → Notifications**, which also has a **Test alert** button and the notification permission control. Subagent sessions stay quiet; preferences are stored locally; no network requests are made. See the [plugin README](plugins/dsh-completion-alerts/README.md).
+When an agent in a main conversation stops running, get a short chime, a clickable in-app corner banner, and/or a desktop notification with the conversation title. In the Windows Desktop app, its taskbar button also flashes while any conversation has an approval waiting and the window is unfocused or minimized; returning to the window or resolving the last approval stops it. Completion channels can be switched on or off in **Settings → General → Notifications**, which also has a **Test alert** button and the notification permission control. Subagent sessions stay quiet, preferences are stored locally, and the plugin makes no external network requests. See the [plugin README](plugins/dsh-completion-alerts/README.md).
 
 ### Chat delete — `dsh-chat-delete`
 
@@ -30,7 +30,7 @@ Adds **Delete session** to a chat’s **…** menu with a confirmation dialog. I
 
 ## Install
 
-Requirements: DeepSeek Harness **0.3.0-rc.4** or newer on the 0.3 line. For source installs you also need Git. The commands below use the Desktop profile (`desktop`); use `web` or your own profile name if you run a Web profile.
+Requirements: `dsh-completion-alerts` 0.2+ requires DeepSeek Harness **0.4.0-alpha.1** or newer on the 0.4 line. `dsh-inline-dictation` and `dsh-chat-delete` currently require **0.3.0-rc.4** or newer on the 0.3 line. For source installs you also need Git. The commands below use the Desktop profile (`desktop`); use `web` or your own profile name if you run a Web profile.
 
 ### From npm
 
@@ -73,7 +73,7 @@ Then install `dsh-inline-dictation`, `dsh-completion-alerts` and `dsh-chat-delet
 ```text
 plugins/
   dsh-inline-dictation/    # Live dictation in the composer microphone seat
-  dsh-completion-alerts/   # Chime + in-app banner + desktop notification
+  dsh-completion-alerts/   # Completion channels + approval taskbar attention
   dsh-chat-delete/         # Permanent session delete (fork of @hualiong/dsh-session-delete)
 scripts/test-all.mjs       # Runs every plugin test suite
 .github/                   # Issue forms, PR template, CI

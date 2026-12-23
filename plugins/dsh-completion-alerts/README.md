@@ -1,6 +1,6 @@
 # dsh-completion-alerts
 
-Know when a DeepSeek Harness agent finishes running — whether you are watching the conversation or working elsewhere.
+Know when a DeepSeek Harness agent finishes running or needs your approval — whether you are watching the conversation or working elsewhere.
 
 Part of the [DeepSeek Plugins](../../README.md) collection.
 
@@ -14,9 +14,15 @@ When an agent starts and then stops running in a main conversation, you can get:
 
 Open **Settings → General → Notifications** to turn each channel on or off, request permission, or press **Test alert** to preview the enabled channels.
 
+### Approval taskbar attention
+
+In the Windows Desktop app, when an approval is waiting in any conversation and the app window is not in the foreground (including minimized to the taskbar), its taskbar button flashes. The flash stops when you return to the window or when the last pending approval is answered or withdrawn. If an approval is still waiting when you switch away again, it flashes again.
+
+This attention channel is independent of the three completion-alert preferences. It applies only to approvals — not questions or completed runs — and only to the Windows Desktop window, not a browser tab.
+
 Alerts fire once on each running → idle edge of a main conversation’s agent — including while you are viewing it. They do not try to guess whether the run was a reply, an error, a cancellation, or an abort before a turn was recorded. Subagent sessions stay quiet, and old idle history or manual “Mark as unread” changes do not trigger an alert.
 
-All preferences are stored locally in the browser profile (`localStorage`). The plugin makes no network requests and does not change model requests or conversation history.
+All preferences are stored locally in the browser profile (`localStorage`). Everything runs locally: the approval watcher talks only to the plugin’s own Host route, the plugin makes no external network requests, and it does not change model requests or conversation history.
 
 ## Install
 
@@ -42,26 +48,35 @@ Remove the old local `@local/completion-alerts` bundle before installing this on
 
 ## Requirements
 
-- DeepSeek Harness desktop or web on the 0.3 line (`engines.dsh: ^0.3.0-rc.4`).
-- No other plugin required. The desktop notifications depend on the OS/browser permission for DeepSeek Harness.
+- DeepSeek Harness `0.4.0-alpha.1` or newer on the 0.4 line (`engines.dsh: ^0.4.0-alpha.1`).
+- Windows Desktop app for approval taskbar flashing. Other platforms and browser profiles keep the completion alerts without that channel.
+- No other plugin required. Desktop notifications depend on the OS/browser permission for DeepSeek Harness.
 
 ## Limits
 
 - Alert detection is based on the client Session status table, so it only works while a DeepSeek Harness page is open.
 - If desktop notifications are blocked, the in-app banner and chime still work.
+- Taskbar flashing is available only in the Windows Desktop app; a browser tab does not get native taskbar flashing.
 - UI labels are translated in English, Chinese, Japanese, Spanish, French, German, Russian and Portuguese; the settings section is added through DSH’s official notifications slot.
 
 ## Development
 
-The plugin is plain client-side JavaScript plus a no-op Host half:
+The plugin is plain JavaScript with a Client half and a small Windows-only Host half:
 
-- `client.js` — completion watcher, preferences, chime, banner and notification channels.
-- `index.js` — Host half (empty `apply`).
+- `client.js` — completion watcher, preferences, chime, banner, notification channels and the approval watcher.
+- `index.js` — Host half registering the protected `POST /__completion-alerts/attention` route.
+- `attention.js` — Windows taskbar attention using the Koffi runtime shipped with DSH Desktop.
 - `cordis.patch.yml` — bundle layer inserting the `completion-alerts` row.
 - `locale/*.json` — Plugin Manager metadata.
 - `test/smoke.test.mjs` — manifest and client-registration checks.
+- `test/attention.test.mjs` and `test/client.test.mjs` — route, approval detection and flash-state checks.
+- `test/native-smoke.mjs` — manual Windows check against a disposable minimized window.
 
-Run `npm test` (or `node test/smoke.test.mjs`) in this folder.
+Run `npm test` in this folder. On Windows, the optional native smoke check can be run with DSH’s Electron Node runtime:
+
+```sh
+ELECTRON_RUN_AS_NODE=1 "<path to DeepSeek Harness.exe>" test/native-smoke.mjs
+```
 
 ## License
 
