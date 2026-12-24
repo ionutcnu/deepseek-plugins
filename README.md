@@ -30,7 +30,7 @@ Adds **Delete session** to a chat’s **…** menu with a confirmation dialog. I
 
 ## Install
 
-Requirements: `dsh-completion-alerts` 0.2+ requires DeepSeek Harness **0.4.0-alpha.1** or newer on the 0.4 line. `dsh-inline-dictation` and `dsh-chat-delete` currently require **0.3.0-rc.4** or newer on the 0.3 line. For source installs you also need Git. The commands below use the Desktop profile (`desktop`); use `web` or your own profile name if you run a Web profile.
+Requirements: `dsh-completion-alerts` 0.2+ requires DeepSeek Harness **0.4.0-alpha.1** or newer on the 0.4 line. `dsh-chat-delete` 0.2.0 supports **0.3.0-rc.4** on the 0.3 line and **0.4.0-alpha.1**. `dsh-inline-dictation` currently requires **0.3.0-rc.4** or newer on the 0.3 line. Check each plugin’s README for its `engines.dsh` range. For source installs you also need Git. The commands below use the Desktop profile (`desktop`); use `web` or your own profile name if you run a Web profile.
 
 ### From npm
 

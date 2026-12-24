@@ -1,6 +1,6 @@
 {
   "name": "dsh-chat-delete",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Delete DeepSeek Harness chat sessions from the sidebar: confirm, stop running work, remove the log, projection cache and workspace accounting, and cascade through subagent sessions. A community fork of @hualiong/dsh-session-delete (MIT).",
   "type": "module",
   "license": "MIT",
@@ -34,7 +34,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.3.0-rc.1 || ^0.4.0-alpha.1"
   },
   "main": "src/index.js",
   "scripts": {

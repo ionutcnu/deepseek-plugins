@@ -13,6 +13,7 @@ import {
   descendantSessionIds,
   normId,
   sessionIdVariants,
+  workspaceDirectory,
 } from '../src/index.js'
 
 const ROOT_ID = 'session-11111111-1111-4111-8111-111111111111'
@@ -308,4 +309,13 @@ test('route deletes for a same-origin JSON request', async () => {
   assert.equal(response.status, 200)
   assert.equal(JSON.parse(response.payload).ok, true)
   assert.equal(proj.size, 0)
+})
+
+test('reads the workspace directory from the 0.4 environment, with the 0.3 path as fallback', () => {
+  const registry = {
+    environments: { mainDirectory: (id) => (id === 'env-1' ? 'C:\\work\\demo' : undefined) },
+  }
+  assert.equal(workspaceDirectory(registry, { defaultEnvironmentId: 'env-1' }), 'C:\\work\\demo')
+  assert.equal(workspaceDirectory({}, { path: 'C:\\old' }), 'C:\\old')
+  assert.equal(workspaceDirectory(undefined, undefined), undefined)
 })

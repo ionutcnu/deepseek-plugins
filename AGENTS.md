@@ -41,7 +41,7 @@ cd plugins/<name> && npm test                  # a single suite
 ```
 
 - Plain ESM JavaScript, **no build step**. Node.js 22+; CI uses Node 24.
-- `npm test` runs [scripts/test-all.mjs](scripts/test-all.mjs). The three suites currently have 25 tests.
+- `npm test` runs [scripts/test-all.mjs](scripts/test-all.mjs). The three plugins currently have 26 tests across five test files.
 - There is no lockfile for the two client-only plugins. `plugins/dsh-chat-delete` has its own `package-lock.json`.
 - A DSH plugin is a bundle: `package.json` has `dsh.bundle.patch` → `cordis.patch.yml`; client plugins also declare `dsh.client` and export `./client`. The client module uses `window.__ModuleLoader__.load({ id: <package name>, … })`.
 - Keep the client module id, package name and `cordis.patch.yml` row name in sync when renaming a plugin (see the existing three for examples).
@@ -53,5 +53,5 @@ cd plugins/<name> && npm test                  # a single suite
 - Do not commit credentials, tokens, personal conversation content, recordings, caches or `node_modules`.
 - Do not bump versions, tag releases or publish to npm unless the user/maintainer asks.
 - Before adding a new plugin or feature, search npm, GitHub (`topic:dsh-plugin`) and the community indexes for existing work; prefer contributing upstream over duplicating.
-- Only claim DSH compatibility you actually tested. Current baselines: DSH 0.3.0-rc.4 for inline dictation and chat delete; DSH 0.4.0-alpha.1 for completion alerts.
+- Only claim DSH compatibility you actually tested. Current baselines: DSH 0.3.0-rc.4 for inline dictation; DSH 0.4.0-alpha.1 for completion alerts (0.2+); DSH 0.3.0-rc.4 and 0.4.0-alpha.1 for chat delete 0.2.0.
 - If you change a plugin installed in a DSH profile, reload it (disable + re-enable on Plugins, or reload the window). Do not install competing copies of the same feature; old local names are listed in the README.

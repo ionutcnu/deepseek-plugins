@@ -37,7 +37,7 @@ Remove the earlier `@hualiong/dsh-session-delete` (or any other session-delete p
 
 ## Requirements
 
-- DeepSeek Harness on the 0.3 line; `engines.dsh` is `^0.3.0-rc.1` (tested on 0.3.0-rc.4).
+- DeepSeek Harness on the 0.3 line or 0.4.0-alpha.1; `engines.dsh` is `^0.3.0-rc.1 || ^0.4.0-alpha.1` (tested on 0.3.0-rc.4 and 0.4.0-alpha.1).
 - Node.js 20+ for the Host half.
 - Works in the Desktop app and in a Web profile.
 

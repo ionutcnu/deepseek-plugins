@@ -88,6 +88,22 @@ function normId(id) {
   return id.startsWith('session-') ? id.slice(8) : id
 }
 
+/**
+ * Main directory of a workspace. DSH 0.4 moved it off `workspace.path` into
+ * the workspace's default environment; keep the old spelling as a fallback
+ * so the same bundle still runs on 0.3.x.
+ */
+function workspaceDirectory(registry, workspace) {
+  const environments = registry?.environments
+  if (environments && typeof environments.mainDirectory === 'function'
+    && workspace?.defaultEnvironmentId != null) {
+    try {
+      return environments.mainDirectory(workspace.defaultEnvironmentId)
+    } catch { /* fall through to the 0.3 spelling */ }
+  }
+  return workspace?.path
+}
+
 // Locate ~/.dsh/sessions/<slug>/<sessionId>/ by scanning every project slug
 // dir, so the workspace-path encoding never has to be re-derived here.
 function findSessionDirs(sessionId) {
@@ -506,11 +522,11 @@ async function executeSessionList(ctx, args, exec) {
       title = 'Ungrouped'
       header = ''
     } else {
-      const w = workspaces.find((x) => x.path === wanted)
+      const w = workspaces.find((x) => workspaceDirectory(ws, x) === wanted)
       if (!w) return `unknown workspace: ${wanted} (keys come from a bare session_list call)`
       picked = w.sessionIds.map((id) => byId.get(normId(id))).filter(Boolean)
       title = w.title
-      header = `  ${w.path}`
+      header = `  ${workspaceDirectory(ws, w)}`
     }
     const total = picked.length
     if (total > MAX_LISTED_SESSIONS) picked = picked.slice(0, MAX_LISTED_SESSIONS)
@@ -528,7 +544,7 @@ async function executeSessionList(ctx, args, exec) {
   for (const w of workspaces) {
     // path is the drill-down key: workspace records carry no stable id field,
     // while canonical realpath is unique and immutable.
-    lines.push(`\n# ${w.title}  key=${w.path}  (${w.sessionIds.length})`)
+    lines.push(`\n# ${w.title}  key=${workspaceDirectory(ws, w)}  (${w.sessionIds.length})`)
   }
   if (ungrouped.length > 0) lines.push(`\n# Ungrouped  key=ungrouped  (${ungrouped.length})`)
   return lines.join('')
@@ -670,4 +686,4 @@ function registerTools(ctx, tools) {
 
 // The deletion engine is exported for the test suite; the plugin entry stays
 // `Config` + `apply`.
-export { Config, apply, inject, name, DeleteError, deleteSessionCore, descendantSessionIds, sessionIdVariants, normId }
+export { Config, apply, inject, name, DeleteError, deleteSessionCore, descendantSessionIds, sessionIdVariants, normId, workspaceDirectory }
